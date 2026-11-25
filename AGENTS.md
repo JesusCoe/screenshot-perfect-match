@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Business contact data and the WhatsApp order URL/message builder live in `src/lib/bakery.ts`; components import from it. Why: one place to change contact details, covered by `src/test/bakery.test.ts`.
+- The site is one scrolling page at `/` with in-page anchors. Why: the owner asked for a single page with smooth scroll to the order form.

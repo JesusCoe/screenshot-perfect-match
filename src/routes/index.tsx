@@ -5,11 +5,11 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "rea
 import calzoneImg from "@/assets/calzone.jpg";
 import chocolatinImg from "@/assets/chocolatin.jpg";
 import heroImg from "@/assets/hero.jpg";
+import cuceiLogo from "@/assets/logo-cucei.webp.asset.json";
 import orejasImg from "@/assets/orejas.jpg";
 import panDeCajaImg from "@/assets/pan-de-caja.jpg";
 import panDeMuertoImg from "@/assets/pan-de-muerto.jpg";
 import trenzaImg from "@/assets/trenza.jpg";
-import udgLogo from "@/assets/udg-logo.svg";
 import { BAKERY, buildWhatsAppUrl, orderSchema, prefillFor } from "@/lib/bakery";
 
 const TITLE = "El Horno de José — Panadería artesanal en Zapopan";
@@ -517,16 +517,13 @@ function Footer() {
         </address>
       </div>
       <div className="mx-auto mt-10 flex max-w-6xl flex-col gap-6 border-t border-espresso-foreground/15 pt-8 md:flex-row md:items-center md:gap-10">
-        <div className="shrink-0">
+        <div className="w-fit shrink-0 rounded-xl bg-background px-4 py-3">
           <img
-            src={udgLogo}
-            alt="Universidad de Guadalajara"
+            src={cuceiLogo.url}
+            alt="CUCEI — Centro Universitario de Ciencias Exactas e Ingenierías, Universidad de Guadalajara"
             loading="lazy"
-            className="h-16 w-auto"
+            className="h-20 w-auto"
           />
-          <p className="mt-2 text-xs font-semibold uppercase tracking-[0.15em] text-primary">
-            CUCEI
-          </p>
         </div>
         <dl className="grid flex-1 gap-x-8 gap-y-3 text-sm sm:grid-cols-2">
           {SCHOOL.map((item) => (

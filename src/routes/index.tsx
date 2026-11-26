@@ -3,12 +3,16 @@ import { Clock, MapPin, Menu, Navigation, Phone, Wheat, X } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 
 import bolillosImg from "@/assets/bolillos.jpg";
+import calzoneImg from "@/assets/calzone.jpg";
+import chocolatinImg from "@/assets/chocolatin.jpg";
 import conchasImg from "@/assets/conchas.jpg";
 import empanadasImg from "@/assets/empanadas.jpg";
 import heroImg from "@/assets/hero.jpg";
 import orejasImg from "@/assets/orejas.jpg";
+import panDeCajaImg from "@/assets/pan-de-caja.jpg";
 import panDeMuertoImg from "@/assets/pan-de-muerto.jpg";
 import rolesImg from "@/assets/roles.jpg";
+import trenzaImg from "@/assets/trenza.jpg";
 import { BAKERY, buildWhatsAppUrl, orderSchema, prefillFor } from "@/lib/bakery";
 
 const TITLE = "El Horno de José — Panadería artesanal en Zapopan";
@@ -36,7 +40,58 @@ const NAV = [
   { href: "#pedido", label: "Hacer Pedido" },
 ];
 
-const PRODUCTS = [
+type Product = {
+  name: string;
+  description: string;
+  price: number;
+  image: string;
+  imageClass?: string;
+};
+
+const PRODUCTS: Product[] = [
+  {
+    name: "Chocolatín",
+    description: "Hojaldre de mantequilla relleno de chocolate, con un toque de azúcar glass.",
+    price: 28,
+    image: chocolatinImg,
+  },
+  {
+    name: "Calzone",
+    description: "Hojaldre dorado y crujiente, hecho a mano y espolvoreado con azúcar glass.",
+    price: 30,
+    image: calzoneImg,
+  },
+  {
+    name: "Orejas de hojaldre",
+    description: "Hojaldre de mantequilla caramelizado, crujiente en cada mordida.",
+    price: 20,
+    image: orejasImg,
+  },
+  {
+    name: "Trenza",
+    description: "Masa trenzada a mano con nuez y un glaseado caramelizado.",
+    price: 120,
+    image: trenzaImg,
+  },
+  {
+    name: "Pan de caja",
+    description: "Hogaza artesanal con arándanos y semillas, ideal para rebanar.",
+    price: 85,
+    image: panDeCajaImg,
+  },
+  {
+    name: "Pan de muerto",
+    description: "Pan de temporada con azahar y mantequilla, cubierto de azúcar.",
+    price: 45,
+    image: panDeMuertoImg,
+    imageClass: "object-[center_78%]",
+  },
+  {
+    name: "Empanadas de cajeta",
+    description: "Masa dorada rellena de cajeta cremosa, espolvoreada con azúcar.",
+    price: 22,
+    image: empanadasImg,
+  },
   {
     name: "Conchas tradicionales",
     description: "Suaves y esponjosas, con costra de vainilla o chocolate hecha a mano.",
@@ -50,28 +105,10 @@ const PRODUCTS = [
     image: bolillosImg,
   },
   {
-    name: "Orejas de hojaldre",
-    description: "Hojaldre de mantequilla caramelizado, crujiente en cada mordida.",
-    price: 20,
-    image: orejasImg,
-  },
-  {
     name: "Roles de canela",
     description: "Enrollados con canela y azúcar morena, con un glaseado ligero.",
     price: 35,
     image: rolesImg,
-  },
-  {
-    name: "Empanadas de cajeta",
-    description: "Masa dorada rellena de cajeta cremosa, espolvoreada con azúcar.",
-    price: 22,
-    image: empanadasImg,
-  },
-  {
-    name: "Pan de muerto",
-    description: "Pan de temporada con azahar y mantequilla, cubierto de azúcar.",
-    price: 45,
-    image: panDeMuertoImg,
   },
 ];
 
@@ -152,7 +189,10 @@ function Navbar() {
       </div>
 
       {open && (
-        <nav className="border-t border-border px-5 pb-5 pt-2 md:hidden" aria-label="Principal móvil">
+        <nav
+          className="border-t border-border px-5 pb-5 pt-2 md:hidden"
+          aria-label="Principal móvil"
+        >
           <ul className="flex flex-col">
             {NAV.slice(0, 3).map((item) => (
               <li key={item.href}>
@@ -181,42 +221,55 @@ function Navbar() {
 
 function Hero() {
   return (
-    <section id="inicio" className="relative isolate overflow-hidden bg-espresso">
-      <img
-        src={heroImg}
-        alt="Pan dulce mexicano recién horneado sobre una mesa de madera"
-        className="absolute inset-0 -z-20 h-full w-full object-cover"
-        fetchPriority="high"
-      />
-      <div className="bg-hero-overlay absolute inset-0 -z-10" aria-hidden="true" />
-      <div className="mx-auto flex min-h-[78vh] max-w-6xl flex-col justify-center px-5 py-24 text-espresso-foreground">
-        <p className="mb-4 text-sm font-semibold uppercase tracking-[0.25em] text-primary">
-          Panadería artesanal · Zapopan
-        </p>
-        <h1 className="max-w-3xl text-4xl font-bold leading-tight sm:text-5xl md:text-6xl">
-          El sabor tradicional recién salido del horno
-        </h1>
-        <p className="mt-5 max-w-xl text-lg leading-relaxed text-espresso-foreground/90">
-          Amasamos cada mañana con recetas de familia, mantequilla de verdad y mucha paciencia.
-          Pasa por tu pan calientito o pídelo por WhatsApp.
-        </p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <a href="#pedido" className="btn btn-gold px-7 py-3.5 text-base">
-            Haz tu pedido ahora
-          </a>
-          <a
-            href="#panes"
-            className="btn border border-espresso-foreground/50 px-7 py-3.5 text-base text-espresso-foreground hover:bg-espresso-foreground/10"
-          >
-            Ver nuestros panes
-          </a>
+    <section id="inicio" className="bg-background lg:px-5 lg:pt-5">
+      <div className="relative isolate mx-auto max-w-5xl overflow-hidden bg-espresso lg:rounded-3xl lg:shadow-warm">
+        <img
+          src={heroImg}
+          alt="Pan de hojaldre recién horneado, espolvoreado con azúcar glass"
+          className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
+          fetchPriority="high"
+        />
+        <div
+          className="bg-hero-overlay absolute inset-0 -z-10 backdrop-blur-[1px]"
+          aria-hidden="true"
+        />
+        <div className="mx-auto flex min-h-[70vh] max-w-6xl flex-col justify-center px-5 py-20 lg:min-h-[34rem] lg:px-10 text-espresso-foreground">
+          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.25em] text-primary">
+            Panadería artesanal · Zapopan
+          </p>
+          <h1 className="max-w-3xl text-4xl font-bold leading-tight sm:text-5xl md:text-6xl">
+            El sabor tradicional recién salido del horno
+          </h1>
+          <p className="mt-5 max-w-xl text-lg leading-relaxed text-espresso-foreground/90">
+            Amasamos cada mañana con recetas de familia, mantequilla de verdad y mucha paciencia.
+            Pasa por tu pan calientito o pídelo por WhatsApp.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a href="#pedido" className="btn btn-gold px-7 py-3.5 text-base">
+              Haz tu pedido ahora
+            </a>
+            <a
+              href="#panes"
+              className="btn border border-espresso-foreground/50 px-7 py-3.5 text-base text-espresso-foreground hover:bg-espresso-foreground/10"
+            >
+              Ver nuestros panes
+            </a>
+          </div>
         </div>
       </div>
     </section>
   );
 }
 
-function SectionHeading({ eyebrow, title, text }: { eyebrow: string; title: string; text?: string }) {
+function SectionHeading({
+  eyebrow,
+  title,
+  text,
+}: {
+  eyebrow: string;
+  title: string;
+  text?: string;
+}) {
   return (
     <div className="mx-auto max-w-2xl text-center">
       <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent">{eyebrow}</p>
@@ -234,7 +287,7 @@ function Catalog({ onOrder }: { onOrder: (productName: string) => void }) {
           <SectionHeading
             eyebrow="Nuestros Panes"
             title="Horneados hoy, como en casa"
-            text="Seis favoritos de la casa. Elige el tuyo y te lo apartamos."
+            text="Los favoritos de la casa. Elige el tuyo y te lo apartamos."
           />
         </Reveal>
         <ul className="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
@@ -247,7 +300,7 @@ function Catalog({ onOrder }: { onOrder: (productName: string) => void }) {
                       src={product.image}
                       alt={product.name}
                       loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 ${product.imageClass ?? "object-center"}`}
                     />
                   </div>
                   <div className="flex flex-1 flex-col p-5">
@@ -409,7 +462,11 @@ function OrderForm({
                 className={fieldClass}
               />
               {errors.name && (
-                <p id="order-name-error" role="alert" className="mt-2 text-sm font-medium text-destructive">
+                <p
+                  id="order-name-error"
+                  role="alert"
+                  className="mt-2 text-sm font-medium text-destructive"
+                >
                   {errors.name}
                 </p>
               )}
@@ -434,7 +491,11 @@ function OrderForm({
                 className={fieldClass}
               />
               {errors.message && (
-                <p id="order-message-error" role="alert" className="mt-2 text-sm font-medium text-destructive">
+                <p
+                  id="order-message-error"
+                  role="alert"
+                  className="mt-2 text-sm font-medium text-destructive"
+                >
                   {errors.message}
                 </p>
               )}

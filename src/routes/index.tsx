@@ -4,7 +4,6 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "rea
 
 import calzoneImg from "@/assets/calzone.jpg";
 import chocolatinImg from "@/assets/chocolatin.jpg";
-import empanadasImg from "@/assets/empanadas.jpg";
 import heroImg from "@/assets/hero.jpg";
 import orejasImg from "@/assets/orejas.jpg";
 import panDeCajaImg from "@/assets/pan-de-caja.jpg";
@@ -82,12 +81,6 @@ const PRODUCTS: Product[] = [
     price: 45,
     image: panDeMuertoImg,
     imageClass: "object-[center_78%]",
-  },
-  {
-    name: "Empanadas de cajeta",
-    description: "Masa dorada rellena de cajeta cremosa, espolvoreada con azúcar.",
-    price: 22,
-    image: empanadasImg,
   },
 ];
 

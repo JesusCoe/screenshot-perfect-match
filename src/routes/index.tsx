@@ -9,6 +9,7 @@ import orejasImg from "@/assets/orejas.jpg";
 import panDeCajaImg from "@/assets/pan-de-caja.jpg";
 import panDeMuertoImg from "@/assets/pan-de-muerto.jpg";
 import trenzaImg from "@/assets/trenza.jpg";
+import udgLogo from "@/assets/udg-logo.svg";
 import { BAKERY, buildWhatsAppUrl, orderSchema, prefillFor } from "@/lib/bakery";
 
 const TITLE = "El Horno de José — Panadería artesanal en Zapopan";
@@ -82,6 +83,13 @@ const PRODUCTS: Product[] = [
     image: panDeMuertoImg,
     imageClass: "object-[center_78%]",
   },
+];
+
+const SCHOOL = [
+  { label: "Alumno", value: "Nombre del alumno" },
+  { label: "Materia", value: "Desarrollo de Aplicaciones Web en la Nube y Móviles" },
+  { label: "Profesor", value: "Zeus Emmanuel Gutiérrez Cobián" },
+  { label: "Calendario", value: "2026B" },
 ];
 
 const MAPS_QUERY = encodeURIComponent(BAKERY.address);
@@ -508,7 +516,30 @@ function Footer() {
           </p>
         </address>
       </div>
-      <p className="mx-auto mt-10 max-w-6xl border-t border-espresso-foreground/15 pt-6 text-xs text-espresso-foreground/60">
+      <div className="mx-auto mt-10 flex max-w-6xl flex-col gap-6 border-t border-espresso-foreground/15 pt-8 md:flex-row md:items-center md:gap-10">
+        <div className="shrink-0">
+          <img
+            src={udgLogo}
+            alt="Universidad de Guadalajara"
+            loading="lazy"
+            className="h-16 w-auto"
+          />
+          <p className="mt-2 text-xs font-semibold uppercase tracking-[0.15em] text-primary">
+            CUCEI
+          </p>
+        </div>
+        <dl className="grid flex-1 gap-x-8 gap-y-3 text-sm sm:grid-cols-2">
+          {SCHOOL.map((item) => (
+            <div key={item.label}>
+              <dt className="text-xs font-semibold uppercase tracking-[0.15em] text-espresso-foreground/60">
+                {item.label}
+              </dt>
+              <dd className="mt-0.5 text-espresso-foreground/90">{item.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <p className="mx-auto mt-8 max-w-6xl border-t border-espresso-foreground/15 pt-6 text-xs text-espresso-foreground/60">
         © {new Date().getFullYear()} {BAKERY.name}. Todos los derechos reservados.
       </p>
     </footer>

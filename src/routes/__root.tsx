@@ -84,13 +84,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "El Horno de José — Panadería artesanal en Zapopan" },
       {
         name: "description",
-        content: "Panadería artesanal mexicana en Zapopan, Jalisco. Pan dulce y bolillos recién horneados.",
+        content: "Panadería artesanal mexicana en Zapopan, Jalisco. Pan dulce y hojaldre recién horneados.",
       },
       { name: "author", content: "El Horno de José" },
       { property: "og:title", content: "El Horno de José — Panadería artesanal en Zapopan" },
       {
         property: "og:description",
-        content: "Panadería artesanal mexicana en Zapopan, Jalisco. Pan dulce y bolillos recién horneados.",
+        content: "Panadería artesanal mexicana en Zapopan, Jalisco. Pan dulce y hojaldre recién horneados.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

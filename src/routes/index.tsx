@@ -2,22 +2,19 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Clock, MapPin, Menu, Navigation, Phone, Wheat, X } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 
-import bolillosImg from "@/assets/bolillos.jpg";
 import calzoneImg from "@/assets/calzone.jpg";
 import chocolatinImg from "@/assets/chocolatin.jpg";
-import conchasImg from "@/assets/conchas.jpg";
 import empanadasImg from "@/assets/empanadas.jpg";
 import heroImg from "@/assets/hero.jpg";
 import orejasImg from "@/assets/orejas.jpg";
 import panDeCajaImg from "@/assets/pan-de-caja.jpg";
 import panDeMuertoImg from "@/assets/pan-de-muerto.jpg";
-import rolesImg from "@/assets/roles.jpg";
 import trenzaImg from "@/assets/trenza.jpg";
 import { BAKERY, buildWhatsAppUrl, orderSchema, prefillFor } from "@/lib/bakery";
 
 const TITLE = "El Horno de José — Panadería artesanal en Zapopan";
 const DESCRIPTION =
-  "Conchas, bolillos, orejas y más pan artesanal recién horneado en Zapopan, Jalisco. Haz tu pedido por WhatsApp.";
+  "Chocolatines, orejas, trenzas y más pan artesanal recién horneado en Zapopan, Jalisco. Haz tu pedido por WhatsApp.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -91,24 +88,6 @@ const PRODUCTS: Product[] = [
     description: "Masa dorada rellena de cajeta cremosa, espolvoreada con azúcar.",
     price: 22,
     image: empanadasImg,
-  },
-  {
-    name: "Conchas tradicionales",
-    description: "Suaves y esponjosas, con costra de vainilla o chocolate hecha a mano.",
-    price: 18,
-    image: conchasImg,
-  },
-  {
-    name: "Bolillos crujientes",
-    description: "Corteza dorada y miga tierna, horneados varias veces al día.",
-    price: 5,
-    image: bolillosImg,
-  },
-  {
-    name: "Roles de canela",
-    description: "Enrollados con canela y azúcar morena, con un glaseado ligero.",
-    price: 35,
-    image: rolesImg,
   },
 ];
 
@@ -485,7 +464,7 @@ function OrderForm({
                 maxLength={1000}
                 value={message}
                 onChange={(event) => onMessageChange(event.target.value)}
-                placeholder="Ej. 6 conchas de vainilla, 10 bolillos y 4 orejas para las 6:00 PM"
+                placeholder="Ej. 6 chocolatines, 4 orejas y 1 pan de caja para las 6:00 PM"
                 aria-invalid={Boolean(errors.message)}
                 aria-describedby={errors.message ? "order-message-error" : undefined}
                 className={fieldClass}

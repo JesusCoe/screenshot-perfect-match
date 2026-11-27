@@ -86,7 +86,7 @@ const PRODUCTS: Product[] = [
 ];
 
 const SCHOOL = [
-  { label: "Alumno", value: "Nombre del alumno" },
+  { label: "Alumno", value: "Jesus Antonio Cordero Estrada" },
   { label: "Materia", value: "Desarrollo de Aplicaciones Web en la Nube y Móviles" },
   { label: "Profesor", value: "Zeus Emmanuel Gutiérrez Cobián" },
   { label: "Calendario", value: "2026B" },
